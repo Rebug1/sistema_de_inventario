@@ -1,6 +1,6 @@
 // Configuración de Supabase (CDN via skypack para uso sin bundler)
 const SUPABASE_URL = 'https://atrolyudkzqvtsoxikgx.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_cAeeaWcWCrlJ5RbwM6_FzQ__KOXMmL3';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF0cm9seXVka3pxdnRzb3hpa2d4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkzNjkwNzEsImV4cCI6MjA5NDk0NTA3MX0.H0ieuNiWUz6_6MOyHeoy4nOw8FyFGJFIyE8BvAZSBp0';
 
 // Inicializar cliente Supabase usando la librería CDN (cargada en index.html)
 let supabase;
