@@ -1,0 +1,17 @@
+{
+    "espacios": 20,
+    "vehiculos": [
+        {
+            "placa": "ABC123",
+            "tipo": "Carro",
+            "horaEntrada": "08:00",
+            "estado": "Estacionado"
+        },
+        {
+            "placa": "XYZ789",
+            "tipo": "Moto",
+            "horaEntrada": "09:15",
+            "estado": "Estacionado"
+        }
+    ]
+}

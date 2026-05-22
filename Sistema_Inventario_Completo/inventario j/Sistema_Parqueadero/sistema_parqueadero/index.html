@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Parqueadero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Sistema Virtual de Parqueadero</h1>
+
+    <div class="stats">
+        <div class="card">
+            <h2>Espacios Totales</h2>
+            <p id="espacios">20</p>
+        </div>
+
+        <div class="card">
+            <h2>Vehículos Activos</h2>
+            <p id="activos">0</p>
+        </div>
+    </div>
+
+    <div class="formulario">
+        <input type="text" id="placa" placeholder="Placa del vehículo">
+        
+        <select id="tipo">
+            <option value="Carro">Carro</option>
+            <option value="Moto">Moto</option>
+            <option value="Camioneta">Camioneta</option>
+        </select>
+
+        <button onclick="registrarVehiculo()">Registrar Entrada</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Placa</th>
+                <th>Tipo</th>
+                <th>Hora Entrada</th>
+                <th>Estado</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+
+        <tbody id="tablaVehiculos"></tbody>
+    </table>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

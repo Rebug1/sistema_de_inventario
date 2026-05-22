@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="Author" content="Edwin boada">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Autenticación</title>
+    <link rel="stylesheet" href="./login.css">
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Formulario de Registro -->
+        <div id="register-form" class="form-box">
+            <h2>Crear Cuenta</h2>
+            <input type="text" id="reg-user" placeholder="Usuario">
+            <input type="password" id="reg-pass" placeholder="Contraseña">
+            <button onclick="register()">Registrar usuario</button>
+            <p>¿Ya tienes cuenta? <a href="#" onclick="toggleForms()">Inicia sesión</a></p>
+        </div>
+
+        <!-- Formulario de Login -->
+        <div id="login-form" class="form-box hidden">
+            <h2>Iniciar Sesión</h2>
+            <input type="text" id="log-user" placeholder="Usuario">
+            <input type="password" id="log-pass" placeholder="Contraseña">
+            <button onclick="login()">Iniciar sesión</button>
+            <p>¿No tienes cuenta? <a href="#" onclick="toggleForms()">Regístrate</a></p>
+        </div>
+
+        <!-- Panel de Usuario Logueado -->
+        <div id="welcome-screen" class="form-box hidden">
+            <h2>Bienvenido, <span id="display-user"></span>!</h2>
+            <p>Has iniciado sesión correctamente.</p>
+            <button class="logout-btn" onclick="logout()">Cierre de sesión</button>
+        </div>
+    </div>
+
+    <script src="./login.js"></script>
+</body>
+</html>

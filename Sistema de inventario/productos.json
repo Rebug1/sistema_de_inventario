@@ -1,0 +1,22 @@
+{
+    "productos": [
+        {
+            "id": 1,
+            "nombre": "Laptop Gamer",
+            "cantidad": 5,
+            "precio": 3500
+        },
+        {
+            "id": 2,
+            "nombre": "Mouse RGB",
+            "cantidad": 20,
+            "precio": 120
+        },
+        {
+            "id": 3,
+            "nombre": "Teclado Mecánico",
+            "cantidad": 10,
+            "precio": 250
+        }
+    ]
+}

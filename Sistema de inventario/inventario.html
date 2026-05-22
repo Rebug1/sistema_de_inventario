@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Inventario</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    padding:20px;
+}
+.container{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+h1{
+    color:#333;
+}
+table{
+    width:100%;
+    border-collapse: collapse;
+}
+th, td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+th{
+    background:#4CAF50;
+    color:white;
+}
+button{
+    margin-top:15px;
+    padding:10px 15px;
+    border:none;
+    border-radius:10px;
+    background:#4CAF50;
+    color:white;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Inventario de Productos</h1>
+
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Cantidad</th>
+<th>Precio</th>
+</tr>
+</thead>
+<tbody id="tablaProductos"></tbody>
+</table>
+
+<button onclick="agregarProducto()">Agregar Producto</button>
+</div>
+
+<script>
+let productos = [];
+
+async function cargarProductos(){
+    const response = await fetch('productos.json');
+    const data = await response.json();
+    productos = data.productos;
+    mostrarProductos();
+}
+
+function mostrarProductos(){
+    const tabla = document.getElementById('tablaProductos');
+    tabla.innerHTML = '';
+
+    productos.forEach(p => {
+        tabla.innerHTML += `
+        <tr>
+            <td>${p.id}</td>
+            <td>${p.nombre}</td>
+            <td>${p.cantidad}</td>
+            <td>$${p.precio}</td>
+        </tr>
+        `;
+    });
+}
+
+function agregarProducto(){
+    const nombre = prompt("Nombre del producto:");
+    const cantidad = prompt("Cantidad:");
+    const precio = prompt("Precio:");
+
+    if(!nombre || !cantidad || !precio) return;
+
+    const nuevo = {
+        id: productos.length + 1,
+        nombre,
+        cantidad: parseInt(cantidad),
+        precio: parseFloat(precio)
+    };
+
+    productos.push(nuevo);
+    mostrarProductos();
+
+    alert("Producto agregado visualmente. Para guardar cambios permanentes, actualiza el archivo JSON manualmente.");
+}
+
+cargarProductos();
+</script>
+</body>
+</html>
